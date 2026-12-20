@@ -7,134 +7,145 @@
 <title>اختبار لغة HTML</title>
 
 <style>
-    * {
-        box-sizing: border-box;
-    }
+* {
+    box-sizing: border-box;
+}
 
-    body {
-        font-family: Tahoma, Arial;
-        background: #eef2ff;
-        color: #1e293b;
-        margin: 0;
-        padding: 25px;
-    }
+body {
+    font-family: Tahoma, Arial;
+    background: #eef2ff;
+    color: #1e293b;
+    margin: 0;
+    padding: 20px;
+}
 
-    .container {
-        max-width: 650px;
-        margin: 40px auto;
-        background: white;
-        padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 10px 35px #00000010;
-    }
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #00000010;
+}
 
-    h1 {
-        text-align: center;
-        color: #4338ca;
-    }
+h1 {
+    text-align: center;
+    color: #4338ca;
+}
 
-    .subtitle {
-        text-align: center;
-        color: #64748b;
-    }
+.subtitle {
+    text-align: center;
+    color: #64748b;
+}
 
-    #counter {
-        margin: 20px 0 10px;
-        color: #4338ca;
-        font-weight: bold;
-    }
+#counter {
+    color: #4338ca;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
 
-    .progress {
-        background: #e2e8f0;
-        height: 10px;
-        border-radius: 10px;
-        overflow: hidden;
-    }
+.progress {
+    background: #e2e8f0;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
 
-    #bar {
-        height: 100%;
-        background: #6366f1;
-        transition: width 0.3s;
-    }
+#bar {
+    background: #6366f1;
+    height: 100%;
+    transition: width 0.3s;
+}
 
-    #question {
-        line-height: 1.8;
-        margin: 30px 0;
-    }
+#question {
+    line-height: 1.8;
+    margin: 25px 0;
+}
 
-    .option {
-        display: block;
-        padding: 18px;
-        margin: 12px 0;
-        border: 2px solid #e2e8f0;
-        border-radius: 12px;
-        cursor: pointer;
-        background: #f8fafc;
-    }
+.option {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin: 12px 0;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #1e293b;
+    text-align: center;
+    font-size: 18px;
+    cursor: pointer;
+}
 
-    .option:hover {
-        border-color: #6366f1;
-        background: #eef2ff;
-    }
+.option:hover:not(:disabled) {
+    border-color: #6366f1;
+    background: #eef2ff;
+}
 
-    .selected {
-        border-color: #6366f1;
-        background: #e0e7ff;
-    }
+.option:disabled {
+    cursor: default;
+}
 
-    code {
-        direction: ltr;
-        unicode-bidi: isolate;
-        font-size: 18px;
-        margin-right: 10px;
-    }
+.correct {
+    background: #dcfce7 !important;
+    border-color: #22c55e !important;
+    color: #166534 !important;
+}
 
-    button {
-        width: 100%;
-        padding: 16px;
-        border: none;
-        border-radius: 10px;
-        background: #4f46e5;
-        color: white;
-        font-size: 17px;
-        cursor: pointer;
-        margin-top: 20px;
-    }
+.wrong {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}
 
-    button:disabled {
-        background: #cbd5e1;
-        cursor: not-allowed;
-    }
+#feedback {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.8;
+}
 
-    #result {
-        display: none;
-        text-align: center;
-    }
+.next {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+}
 
-    .score {
-        font-size: 55px;
-        color: #4338ca;
-        font-weight: bold;
-        margin: 25px;
-    }
+.next:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
 
-    .review {
-        text-align: right;
-        padding: 15px;
-        margin: 12px 0;
-        border-radius: 10px;
-        line-height: 1.8;
-    }
+#result {
+    display: none;
+    text-align: center;
+}
 
-    .correct {
-        background: #dcfce7;
-        color: #166534;
-    }
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    color: #4338ca;
+}
 
-    .wrong {
-        background: #fee2e2;
-        color: #991b1b;
-    }
+.review {
+    text-align: right;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+code {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
 </style>
 </head>
 
@@ -143,7 +154,7 @@
 <div class="container">
 
     <h1>اختبار لغة HTML</h1>
-    <p class="subtitle">اختبري معرفتك بتعليمات HTML</p>
+    <p class="subtitle">اختاري الإجابة الصحيحة</p>
 
     <div id="exam">
 
@@ -157,7 +168,10 @@
 
         <div id="options"></div>
 
-        <button id="next" onclick="nextQuestion()" disabled>
+        <div id="feedback" hidden aria-live="polite"></div>
+
+        <button class="next" id="next"
+                onclick="nextQuestion()" disabled>
             السؤال التالي
         </button>
 
@@ -170,13 +184,14 @@
         <div class="score" id="score"></div>
 
         <h3 id="percentage"></h3>
+
         <p id="message"></p>
 
         <h2>مراجعة الإجابات</h2>
 
         <div id="review"></div>
 
-        <button onclick="location.reload()">
+        <button class="next" onclick="location.reload()">
             إعادة الاختبار
         </button>
 
@@ -292,12 +307,13 @@ const questions = [
 ];
 
 let current = 0;
-let selected = null;
+let score = 0;
+let answered = false;
 let answers = [];
 
 function showQuestion() {
 
-    selected = null;
+    answered = false;
 
     const item = questions[current];
 
@@ -310,39 +326,30 @@ function showQuestion() {
     document.getElementById("question").textContent = item.q;
 
     const options = document.getElementById("options");
-
     options.innerHTML = "";
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.hidden = true;
+    feedback.className = "";
+    feedback.textContent = "";
 
     item.options.forEach((option, index) => {
 
-        const label = document.createElement("label");
-        label.className = "option";
+        const button = document.createElement("button");
 
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "answer";
+        button.className = "option";
 
         const code = document.createElement("code");
         code.textContent = option;
 
-        label.appendChild(radio);
-        label.appendChild(code);
+        button.appendChild(code);
 
-        radio.onchange = function() {
-
-            selected = index;
-
-            document.querySelectorAll(".option").forEach(el => {
-                el.classList.remove("selected");
-            });
-
-            label.classList.add("selected");
-
-            document.getElementById("next").disabled = false;
-
+        button.onclick = function() {
+            checkAnswer(index);
         };
 
-        options.appendChild(label);
+        options.appendChild(button);
 
     });
 
@@ -357,11 +364,56 @@ function showQuestion() {
 
 }
 
+function checkAnswer(index) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const item = questions[current];
+
+    answers.push(index);
+
+    const buttons = document.querySelectorAll(".option");
+
+    const feedback = document.getElementById("feedback");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    buttons[item.answer].classList.add("correct");
+
+    feedback.hidden = false;
+
+    if (index === item.answer) {
+
+        score++;
+
+        feedback.className = "correct";
+
+        feedback.textContent =
+            "✓ إجابة صحيحة، أحسنتِ!";
+
+    } else {
+
+        buttons[index].classList.add("wrong");
+
+        feedback.className = "wrong";
+
+        feedback.textContent =
+            "✗ إجابة خاطئة. الإجابة الصحيحة: "
+            + item.options[item.answer];
+
+    }
+
+    document.getElementById("next").disabled = false;
+
+}
+
 function nextQuestion() {
 
-    if (selected === null) return;
-
-    answers.push(selected);
+    if (!answered) return;
 
     current++;
 
@@ -380,17 +432,8 @@ function nextQuestion() {
 function showResult() {
 
     document.getElementById("exam").style.display = "none";
+
     document.getElementById("result").style.display = "block";
-
-    let score = 0;
-
-    questions.forEach((q, i) => {
-
-        if (answers[i] === q.answer) {
-            score++;
-        }
-
-    });
 
     const percentage = score / questions.length * 100;
 
